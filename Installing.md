@@ -4,8 +4,8 @@ Clipper has a setup for Windows and a package for Linux. Both are on the [latest
 
 - **Windows:** Windows 10 (version 1809 or later) or Windows 11, x64.
 - **Linux:** Ubuntu 24.04 or 26.04 (Kubuntu included), x86-64.
-- An NVIDIA graphics card with an up-to-date driver (on Linux, 570.124.06 or later; check it with `nvidia-smi`). See the [FAQ](FAQ) for which cards work.
-- About 15 GB free for the models (on Linux, plan for about 20 GB).
+- An NVIDIA graphics card with an up-to-date driver (572.61 or later on Windows, 570.124.06 or later on Linux; check it with `nvidia-smi`). See the [FAQ](FAQ) for which cards work.
+- About 40 GB free for the models (on Linux, plan for about 45 GB); about 15 GB (20 on Linux) with the lighter Qwen 3.5 4B.
 
 ## Windows
 
@@ -26,6 +26,8 @@ The setup and the app are signed. Windows SmartScreen may still show a notice fo
 
 Download the new setup and run it over your install. If Clipper is open, the setup closes it first (the window and the browser version). Your projects, your library, your downloaded models and your settings are not touched, and your shortcut choice is kept.
 
+The first time you open a project with a new version, Clipper updates it by itself. If something interrupts it halfway, the project stays as it was and it is tried again when you open it. Once updated, an earlier version of Clipper may not open it: it tells you so and does not change it.
+
 Clipper tells you when a newer version exists: «A new version is available» appears in the window's title bar with «Download», which opens the release page. It never downloads or installs anything by itself.
 
 ### Uninstalling
@@ -33,7 +35,7 @@ Clipper tells you when a newer version exists: «A new version is available» ap
 Uninstall it from Windows' Settings, under installed apps. Clipper asks for confirmation in its own window:
 
 - **Your library is never deleted**, with your projects and clips.
-- «Also delete Clipper's data» is unticked by default. Tick it to also remove the engine and the models (about 13 GB), the settings and the project index. Leave it unticked if you will install Clipper again.
+- «Also delete Clipper's data» is unticked by default. Tick it to also remove the engine and the models (about 38 GB with the recommended language model), the settings and the project index. Leave it unticked if you will install Clipper again.
 
 ## Linux
 

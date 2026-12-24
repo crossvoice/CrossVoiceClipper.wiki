@@ -36,6 +36,7 @@ A `.cvo` always holds **one character on one page**, in Overlay's Classic style:
 
 - Each category switched on in the project becomes a voiceline, and that character's clips in it are its variants.
 - A category without clips of that character stays as an empty voiceline you can fill in Overlay.
+- If the project has a cover, the Profile gets it, the same for all its characters. **How it will look in Overlay** shows it before exporting, and you can change or remove it in Overlay.
 - Shortcuts, appearance and the rest of the Profile are completed in Overlay. Overlay decides how the variants play.
 
 Steps:
@@ -78,9 +79,13 @@ The CSV uses `;` and a decimal comma when Clipper is in Spanish, and `,` and a d
 
 Doubtful and rejected clips never go out. Published clips of a category you switched off in the project stay out too. The **STAYS OUT OR EMPTY** box tells you how many. Review doubtful clips in [The Library](The-Library) first if you want them included.
 
+## The loudness of the clips
+
+Clips are exported as you hear them in the Library. With **Even out the clips' volume** on, which is the default, they all sound equally loud, in a `.cvo` and in an audio folder. If you change it in [Settings](Settings) or in **Project settings**, the next export writes the files again under the same names.
+
 ## The export folder
 
-Every export goes to one export folder, inside it a folder per project, and inside that a folder per profile. By default it is `%USERPROFILE%\Documents\CrossVoice Clipper\Exports`, created with the first export. You change it in [Settings](Settings) (or with **Change** under **Destination**); changing it doesn't move what was already exported. It can't be inside the library folder.
+Every export goes to one export folder, inside it a folder per project, and inside that a folder per profile. By default it is `CrossVoice Clipper\Exports` inside your Documents folder (`Exportaciones` with Clipper in Spanish), created with the first export. You change it in [Settings](Settings) (or with **Change** under **Destination**); changing it doesn't move what was already exported. It can't be inside the library folder.
 
 ## Exporting again
 
@@ -94,6 +99,12 @@ Exporting again with the same profile leaves the folder equal to the Library. Be
 - the rest stay the same.
 
 Files Clipper didn't write are never touched, and a file you changed outside Clipper is left as it is. A `.cvo` exported again replaces the previous one, which goes to the Recycle Bin.
+
+**PREVIOUS EXPORTS**, in the project's **Export** tab, shows what you have already exported from it. The table of profiles says when each one was used under **Last use**.
+
+## In a narrow or vertical window
+
+In a narrow window or one taller than wide, the **Export** tab goes in one column, in the order things are chosen: the profile, the character and the destination, what will be generated, and the buttons to export and to open the folder; below them, the Overlay page or the changes to the folder, each at its own height. In **Layout**, at the end of the row of tabs, **What will be generated first** puts the preview on top.
 
 ## What can go wrong
 

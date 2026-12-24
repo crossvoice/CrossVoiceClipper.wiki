@@ -8,7 +8,7 @@ Cada clip tiene un estado:
 
 - **Publicado**: listo para exportar. Pasó todas las comprobaciones, o lo aprobaste o editaste tú.
 - **Dudoso** (**● Dudoso**): te espera. La columna **Estado** de la tabla dice por qué, por ejemplo «Voz dudosa», «La categoría no está clara», «Bordes dudosos» o «Sonido: falta saber de quién es».
-- **Rechazado**: lo rechazaste. Nunca se exporta ni vuelve con una extracción posterior, pero puedes recuperarlo.
+- **Rechazado**: lo rechazaste. Nunca se exporta ni vuelve con una extracción posterior, pero puedes recuperarlo, o borrarlo del todo.
 
 Solo se exportan los clips publicados (consulta [Exportar](Exportar)).
 
@@ -22,7 +22,21 @@ Encima de la tabla:
 - **Todos los motivos** muestra los motivos que tienen los clips dudosos, como «Voz dudosa» o «La categoría no está clara», y deja los clips con el que elijas. Un clip puede tener varios motivos; la columna **Estado** muestra el primero.
 - **Buscar en el texto o la traducción**: encuentra un clip por sus palabras, sin importar mayúsculas ni tildes.
 
+Debajo del editor, **Publicados por categoría** muestra cuántos clips publicados tiene cada categoría activa: los que llevaría un `.cvo`. Con **Todos los personajes** los suma todos; si eliges un personaje, cuenta los suyos. Haz clic en una categoría para ver solo sus clips; en **Todas las categorías** vuelves a verlos todos.
+
 El separador entre la tabla y el editor se arrastra hacia los dos lados, para ensanchar uno u otro. Su posición se guarda.
+
+## Ordenar la tabla
+
+![La Biblioteca ordenada por una columna, con su flecha](images/227A-library-order-es.png)
+
+Haz clic en la cabecera de una columna (**Clip**, **Personaje**, **Categoría** o **Estado**) para ordenar la tabla por ella: un clic la ordena de la A a la Z, otro de la Z a la A, y un tercero vuelve a **Más recientes primero**, el orden de siempre, con lo último que se extrajo arriba. La columna que ordena lleva una flecha, y al pasar el ratón por una cabecera se ve qué hará el siguiente clic.
+
+- **Clip** ordena por las palabras del clip, sin importar mayúsculas, tildes ni los signos del principio, como «¡» o «¿». Los sonidos sin palabras van detrás.
+- **Personaje** y **Categoría** ordenan por el nombre. Los clips sin personaje o sin categoría van siempre al final.
+- **Estado** pone primero los dudosos, juntos por su motivo, y luego los publicados; el segundo clic pone primero los publicados.
+
+El orden se aplica a lo que muestran los filtros y se queda al cambiarlos o al buscar. Cada proyecto guarda el suyo, también al cerrar Clipper, y en el navegador se ve el mismo. Si un cambio mueve un clip, por ejemplo al aprobarlo con la tabla ordenada por **Estado**, el clip pasa a su sitio y **Aprobar y siguiente** sigue con el que estaba debajo.
 
 ## Clips y Cobertura
 
@@ -40,24 +54,26 @@ El separador entre la tabla y el editor se arrastra hacia los dos lados, para en
 
 Elige un clip en la tabla y el editor de la derecha lo muestra: su texto, su fuente y su momento, su duración, el modelo que lo clasificó, su forma de onda, su personaje y su categoría, y **CÓMO SE DECIDIÓ**, las comprobaciones que pasó o no.
 
+Si el proyecto iguala el volumen de los clips (consulta [Ajustes](Ajustes)), una etiqueta azul dice cuánto se sube o se baja el clip, por ejemplo «Volumen igualado · +21 dB». Lo oyes así, también con contexto, y así se exporta.
+
 Debajo de las comprobaciones, una frase muestra también las razones del propio modelo local, en inglés tal como las escribió: **Modelo: «…»**, por qué eligió la categoría, y **Comprobación: «…»**, lo que dijo su comprobación de esa categoría. Los clips que se clasificaron antes de que Clipper guardara estas razones dicen «Sin razón guardada: se clasificó antes de esta versión»; las reciben cuando los reclasificas o los vuelves a extraer. Si eliges otra categoría a mano, las razones dejan de mostrarse, porque explican la elección del modelo.
 
 ### Escuchar con contexto
 
-1. Pulsa **Escuchar** para oír el clip.
-2. Pulsa **Con contexto** para ver y oír lo que hay antes y después: 5 s a cada lado.
+1. Pulsa **Escuchar** para oír el clip. Si antes haces clic en la forma de onda, empieza en ese punto. Cuando termina o lo paras, el cursor vuelve al inicio del recorte, y la vez siguiente empieza desde ahí.
+2. Pulsa **Con contexto** para ver y oír lo que hay antes y después: 5 s a cada lado. Si al clip se le limpió el ruido de fondo, lo oyes limpio también con su contexto, igual que se guardará.
 3. Usa **‹** y **›** (**Añadir 5 s antes** / **Añadir 5 s después**) para ver más, hasta 30 s alrededor del clip.
 
 ### Recortar
 
-Arrastra los bordes azules de la forma de onda para acortar el clip. En **Con contexto** también puedes alargarlo hacia el audio de alrededor, siempre que no pase de la duración máxima que fijas en [Ajustes](Ajustes).
+Arrastra los bordes azules de la forma de onda para acortar el clip. En **Con contexto** también puedes alargarlo hacia el audio de alrededor, siempre que no pase de la duración máxima que fijas en [Ajustes](Ajustes). El cursor de reproducción acompaña al borde, así que **Escuchar** reproduce el clip tal como lo has dejado, y limpio si se le limpió el ruido. Un clic sobre un borde, sin arrastrarlo, pone ahí el cursor sin recortar nada: así lo llevas justo al inicio del recorte. El borde solo se mueve cuando arrastras.
 
 ![Recortar un clip con su contexto](images/72-context-es.png)
 
 ### Dividir
 
-1. Pon el cursor donde quieras el corte y pulsa **Dividir aquí**. Aparece una marca de corte.
-2. Arrastra una marca para moverla o haz clic derecho sobre ella para quitarla. **Quitar los cortes** las quita todas.
+1. Pon el cursor donde quieras el corte y pulsa **Dividir aquí**. Aparece una marca de corte. Si escuchas antes de cortar, el cursor vuelve al inicio del recorte: haz clic otra vez donde quieras el corte.
+2. Arrastra una marca para moverla o haz clic derecho sobre ella para quitarla. Un clic sobre una marca, sin arrastrarla, pone ahí el cursor. **Quitar los cortes** las quita todas.
 3. Cada fragmento tiene su propia fila con su personaje y su categoría.
 4. Pulsa **Aprobar los N fragmentos** para guardarlos como clips separados.
 
@@ -71,6 +87,8 @@ Usa las listas **Personaje** y **Categoría**. Un clip necesita los dos para apr
 
 ### Aprobar, saltar o rechazar
 
+Los botones están justo debajo del personaje y la categoría:
+
 - **Aprobar y siguiente** publica el clip con tus cambios y pasa al siguiente.
 - **Saltar** lo deja dudoso y sigue.
 - **Rechazar** lo manda a **Rechazados**. Los cambios sin guardar de ese clip se pierden.
@@ -78,7 +96,7 @@ Usa las listas **Personaje** y **Categoría**. Un clip necesita los dos para apr
 
 Lo que editas en un clip dudoso es un borrador hasta que lo apruebas. Si sales del clip, del proyecto o de Clipper con un borrador, Clipper te pregunta si quieres descartarlo. Si falla al guardar, tus cambios se quedan, con **Reintentar** y **Descartar los cambios**.
 
-Guardar un recorte o una división de un clip al que se le limpió el ruido de fondo puede tardar unos segundos, porque el ruido se vuelve a limpiar en la tarjeta gráfica.
+Al guardar un recorte o una división de un clip al que se le limpió el ruido de fondo, el ruido se vuelve a limpiar en la tarjeta gráfica. Clipper prepara la limpieza en cuanto muestras un clip limpio, así que guardar suele tardar menos de medio segundo; solo justo después de abrir Clipper puede tardar unos segundos más.
 
 ### Deshacer
 
@@ -107,6 +125,15 @@ Aprobar y rechazar funcionan como en cualquier clip. Consulta [El Compositor](El
 2. Elige el clip.
 3. Pulsa **Recuperar**. Vuelve a estar dudoso y puedes aprobarlo.
 
+## Borrar clips rechazados
+
+Un clip que no quieres ni entre los rechazados se borra del todo. Solo se borran los rechazados: así ninguno se va sin que lo hayas decidido dos veces.
+
+- Uno solo: ábrelo en **Rechazados** y pulsa **Borrar**, al lado de **Recuperar**.
+- Todos a la vez: con el filtro **Rechazados** puesto, el botón de la derecha de la barra borra los que se ven. Si has filtrado por un personaje o una categoría, o has buscado algo, solo esos.
+
+Clipper pregunta antes cuántos son. Su audio va a la Papelera, pero en Clipper no se puede deshacer, y volver a extraer la fuente no los trae otra vez. Lo que ya habías exportado se queda en su carpeta hasta la próxima exportación.
+
 ## Reclasificar los dudosos tras cambiar de modelo
 
 Si cambias el modelo de lenguaje activo en **Modelos**, o editas el texto de una categoría, algunos dudosos se clasificaron con el anterior. La Biblioteca muestra entonces un aviso con **Reclasificar**. También puedes usar el botón **⋯** del proyecto (**Más acciones**) con la Biblioteca abierta y elegir **Reclasificar los dudosos…**.
@@ -118,11 +145,17 @@ Al reclasificar, cada clip conserva sus bordes y su personaje y se le pregunta d
 Para rehacer todos los clips de un proyecto, por ejemplo con un modelo nuevo, usa **⋯** > **Volver a extraer toda la Biblioteca…**. En **De quién** elige **Todos los personajes** o uno solo. La confirmación ofrece dos opciones:
 
 - **Conservar lo que revisaste**: los clips que aprobaste, editaste o rechazaste se quedan como están; solo se rehacen los automáticos.
-- **Borrar todo**: se borran todos los clips con su audio, también los que revisaste, y las fuentes se extraen de nuevo. No se puede deshacer.
+- **Borrar todo**: se borran todos los clips con su audio, también los que revisaste, y las fuentes se extraen de nuevo. No se puede deshacer. Empieza de cero, así que pueden volver a salir también los clips que habías borrado.
 
 Para un solo personaje solo vale **Conservar lo que revisaste**: sus frases se vuelven a extraer en todas las fuentes, también las que ahora se reconocen como suyas después de confirmar más de su voz, y se sustituyen sus clips automáticos. Los clips de los demás personajes y las frases compuestas no se tocan.
 
 Pulsa **Volver a extraer** para empezar. Clipper primero carga el modelo de lenguaje para comprobar que funciona; si no se puede cargar, te dice por qué y no se borra nada. El avance se ve en la pestaña [Extracción](Extraccion).
+
+## En una ventana estrecha o vertical
+
+En una ventana más alta que ancha, como un monitor girado, la tabla va arriba a todo el ancho y el editor debajo; arrastra la línea entre los dos para dar más alto a uno u otro, y Clipper lo recuerda. Si la ventana es demasiado estrecha para tener el editor al lado pero más ancha que alta, la lista y el clip se ven de uno en uno: pulsa un clip para abrirlo en toda la página, y **Volver a la lista**, **Anterior** y **Siguiente** te llevan de vuelta o al clip de al lado. En una tabla estrecha, el estado de cada clip aparece bajo su texto, y en una ventana baja la página del proyecto entera se desplaza para que la lista siga enseñando clips.
+
+**Colocación**, al final de la fila de pestañas, elige cómo se colocan los dos paneles: **Según la ventana**, **Una al lado de otra** o **Una encima de otra**, y si va **La lista primero** o **El clip primero**. Clipper lo recuerda para esta página; donde no caben uno al lado del otro, van uno encima del otro.
 
 ## Consejos
 

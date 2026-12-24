@@ -53,7 +53,7 @@ When automatic composition is on (see [Settings](Settings)), a **Composed lines*
 - **Compose again** removes the doubtful lines of automatic composition, for every character or one, and composes new ones.
 - **Show the model** shows what the local model wrote and why each line was used or left out.
 
-See [The Compositor](The-Compositor) for what composed lines are and how to ask for them yourself. While you ask for lines in the Compositor, the extraction waits paused and continues by itself afterwards.
+See [The Compositor](The-Compositor) for what composed lines are and how to ask for them yourself. While you ask for lines in the Compositor, or [the assistant](The-assistant) writes a template's draft, the extraction waits paused and continues by itself afterwards.
 
 ## Noise reduction
 
@@ -65,7 +65,7 @@ When it is off, those clips stay doubtful. Noise reduction is on by default; eac
 
 ![A finished extraction](images/61A-finished-en.png)
 
-After a source is extracted, each clip's text is translated with the local model into the interface language (when the source is in another language). This happens afterwards and never stops the extraction. A translation that fails leaves the original text.
+After a source is extracted, each clip's text is translated with the local model into the interface language (when the source is in another language). This happens afterwards and never stops the extraction. A translation that fails leaves the original text. Qwen 3.5 4B does not translate into every language: [Settings](Settings) says into which ones, and in the others the clips keep their original text.
 
 ## Safe clips and doubtful clips
 

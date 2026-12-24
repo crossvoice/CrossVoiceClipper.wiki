@@ -8,7 +8,7 @@ Each clip has one state:
 
 - **Published**: ready to export. It passed every check, or you approved or edited it.
 - **Doubtful** (**● Doubtful**): waiting for you. The table's **State** column says why, for example "Doubtful voice", "The category isn't clear", "Doubtful edges" or "Sound: unsure whose it is".
-- **Rejected**: you rejected it. It is never exported and never comes back with a later extraction, but you can recover it.
+- **Rejected**: you rejected it. It is never exported and never comes back with a later extraction, but you can recover it, or delete it for good.
 
 Only published clips are exported (see [Exporting](Exporting)).
 
@@ -22,7 +22,21 @@ Above the table:
 - **All reasons** lists the reasons the doubtful clips have, such as "Doubtful voice" or "The category isn't clear", and keeps the clips with the one you choose. A clip can have several reasons; the **State** column shows the first.
 - **Search the text or the translation**: finds a clip by its words, ignoring capitals and accents.
 
+Below the editor, **Published by category** shows how many published clips each active category has: the ones a `.cvo` would hold. With **All characters** it adds them all up; choose a character and it counts theirs. Click a category to see only its clips; **All categories** brings them all back.
+
 The divider between the table and the editor drags both ways, so you can make either side wider. Its position is kept.
+
+## Sorting the table
+
+![The Library sorted by a column, with its arrow](images/227A-library-order-en.png)
+
+Click a column's header (**Clip**, **Character**, **Category** or **State**) to sort the table by it: one click sorts it from A to Z, another from Z to A, and a third goes back to **Newest first**, the usual order, with the latest extracted at the top. The column that sorts has an arrow, and hovering over a header shows what the next click will do.
+
+- **Clip** sorts by the clip's words, ignoring capitals, accents and the marks at the start, such as "¡" or "¿". Sounds without words go after them.
+- **Character** and **Category** sort by name. Clips without a character or a category always go last.
+- **State** puts the doubtful clips first, together by their reason, and then the published ones; the second click puts the published ones first.
+
+The order applies to what the filters show and stays when they change or when you search. Each project keeps its own, also when Clipper closes, and the browser shows the same. If a change moves a clip, for example approving it while the table is sorted by **State**, the clip goes to its place and **Approve and next** goes on with the one that was below it.
 
 ## Clips and Coverage
 
@@ -40,24 +54,26 @@ The divider between the table and the editor drags both ways, so you can make ei
 
 Choose a clip in the table and the editor on the right shows it: its text, its source and time, its length, the model that classified it, its waveform, its character and category, and **HOW IT WAS DECIDED**, the checks it passed or failed.
 
+If the project evens out the volume of clips (see [Settings](Settings)), a blue tag says how much the clip is raised or lowered, for example «Volume evened out · +21 dB». You hear it that way, with context too, and it is exported that way.
+
 Under the checks, a phrase also shows the local model's own reasons, in English as it wrote them: **Model: «…»**, why it chose the category, and **Check: «…»**, what its check of that category said. Clips classified before Clipper kept these reasons say «No reason kept: it was classified before this version»; they get them when you reclassify them or extract them again. If you choose another category by hand, the reasons are no longer shown, since they explain the model's choice.
 
 ### Listen with context
 
-1. Select **Listen** to hear the clip.
-2. Select **With context** to see and hear what comes before and after it: 5 s on each side.
+1. Select **Listen** to hear the clip. If you click on the waveform first, it starts at that point. When it ends or you stop it, the playhead goes back to the start of the trim, and the next time it starts from there.
+2. Select **With context** to see and hear what comes before and after it: 5 s on each side. If the clip's background noise was cleaned, you hear it cleaned with its context too, as it will be saved.
 3. Use **‹** and **›** (**Add 5 s before** / **Add 5 s after**) to see more, up to 30 s around the clip.
 
 ### Trim
 
-Drag the blue edges of the waveform to make the clip shorter. In **With context** you can also make it longer, into the audio around it, as long as it stays within the maximum clip length set in [Settings](Settings).
+Drag the blue edges of the waveform to make the clip shorter. In **With context** you can also make it longer, into the audio around it, as long as it stays within the maximum clip length set in [Settings](Settings). The playhead goes with the edge, so **Listen** plays the clip as you left it, and cleaned if its noise was cleaned. A click on an edge, without dragging it, puts the playhead there and trims nothing: that is how you put it right at the start of the trim. The edge only moves when you drag it.
 
 ![Trimming a clip with its context](images/72-context-en.png)
 
 ### Split
 
-1. Place the playhead where you want the cut and select **Split here**. A cut mark appears.
-2. Drag a mark to move it, or right-click it to remove it. **Remove the cuts** removes them all.
+1. Place the playhead where you want the cut and select **Split here**. A cut mark appears. If you listen before cutting, the playhead goes back to the start of the trim: click again where you want the cut.
+2. Drag a mark to move it, or right-click it to remove it. A click on a mark, without dragging it, puts the playhead there. **Remove the cuts** removes them all.
 3. Each fragment gets its own row with its character and category.
 4. Select **Approve the N fragments** to save them as separate clips.
 
@@ -71,6 +87,8 @@ Use the **Character** and **Category** lists. A clip needs both to be approved; 
 
 ### Approve, skip or reject
 
+The buttons are just below the character and the category:
+
 - **Approve and next** publishes the clip with your changes and moves to the next one.
 - **Skip** leaves it doubtful and moves on.
 - **Reject** sends it to **Rejected**. Unsaved changes to that clip are dropped.
@@ -78,7 +96,7 @@ Use the **Character** and **Category** lists. A clip needs both to be approved; 
 
 Your edits to a doubtful clip are a draft until you approve it. If you leave a clip, the project or Clipper with a draft, Clipper asks whether to discard it. If a save fails, your changes stay with **Retry** and **Discard the changes**.
 
-Saving a trim or split of a clip whose background noise was cleaned can take a few seconds, because the noise is cleaned again on the graphics card.
+When you save a trim or split of a clip whose background noise was cleaned, the noise is cleaned again on the graphics card. Clipper gets the cleaning ready as soon as you show a cleaned clip, so saving usually takes less than half a second; only right after Clipper opens can it take a few seconds more.
 
 ### Undo
 
@@ -107,6 +125,15 @@ Approving and rejecting work as for any clip. See [The Compositor](The-Composito
 2. Choose the clip.
 3. Select **Recover**. It becomes doubtful again, and you can approve it.
 
+## Deleting rejected clips
+
+A clip you do not want even among the rejected ones can be deleted for good. Only rejected clips are deleted, so none goes without your having decided it twice.
+
+- One: open it in **Rejected** and select **Delete**, beside **Recover**.
+- All at once: with the **Rejected** filter on, the button on the right of the bar deletes the ones you see. If you filtered by a character or a category, or searched for something, only those.
+
+Clipper asks first, with how many there are. Their audio goes to the Recycle Bin, but it can't be undone in Clipper, and extracting the source again does not bring them back. What you had already exported stays in its folder until the next export.
+
 ## Reclassifying doubtful clips after a model change
 
 If you change the active language model in **Models**, or edit the text of a category, some doubtful clips were classified with the old one. The Library then shows a notice with **Reclassify**. You can also use the project's **⋯** button (**More actions**) while the Library is open and choose **Reclassify the doubtful clips…**.
@@ -118,11 +145,17 @@ Reclassifying keeps each clip's edges and character and asks the active model ag
 To redo every clip of a project, for example with a new model, use **⋯** > **Extract the whole Library again…**. Under **Whose clips** choose **Every character** or one character. The confirmation offers two choices:
 
 - **Keep what you reviewed**: clips you approved, edited or rejected stay as they are; only the automatic ones are made again.
-- **Delete everything**: every clip is deleted with its audio, including the ones you reviewed, and the sources are extracted again. This can't be undone.
+- **Delete everything**: every clip is deleted with its audio, including the ones you reviewed, and the sources are extracted again. This can't be undone. It starts from nothing, so the clips you had deleted can come out again too.
 
 For one character only **Keep what you reviewed** applies: their lines are extracted again in every source, including the phrases now recognized as theirs after you confirmed more of their voice, and their automatic clips are replaced. Other characters' clips and composed lines are not touched.
 
 Select **Extract again** to start. Clipper first loads the language model to check that it works; if it cannot load, it says why and nothing is deleted. Progress shows in the [Extraction](Extraction) tab.
+
+## In a narrow or vertical window
+
+In a window taller than wide, such as a monitor turned upright, the table goes on top at the whole width and the editor below it; drag the line between them to give one or the other more height, and Clipper remembers it. When the window is too narrow for the editor beside the table but wider than tall, the list and the clip are shown one at a time: click a clip to open it in the whole page, and **Back to the list**, **Previous** and **Next** take you back or to the clip beside it. In a narrow table, each clip's state shows under its text, and in a low window the whole project page scrolls so the list still shows clips.
+
+**Layout**, at the end of the row of tabs, chooses how the two panels are placed: **By the window**, **Side by side** or **One above the other**, and whether **The list first** or **The clip first**. Clipper remembers it for this page; where they do not fit side by side, they go one above the other.
 
 ## Tips
 

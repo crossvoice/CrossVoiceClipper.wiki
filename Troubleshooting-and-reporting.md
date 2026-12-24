@@ -2,7 +2,7 @@ When something fails, Clipper tells you where it happened and records the techni
 
 ## Issues
 
-![The Issues button at the bottom of the side menu, with new errors](images/101A-incidencias-en.png)
+![The Issues button at the bottom of the side menu, with new errors](images/16A-issues-en.png)
 
 **Issues** sits at the bottom of the side menu. When errors have been recorded since you last looked, it shows how many. Select it to open the diagnostics window. You can also open it from **Settings** > **View diagnostics**, or from **View in diagnostics** on an error message.
 
@@ -20,7 +20,7 @@ Diagnostics are kept only on your PC, for 7 days. Clipper sends no error reports
 
 ## Report on GitHub
 
-![The diagnostics window with Report on GitHub](images/101A-diagnostico-github-en.png)
+![The diagnostics window with Report on GitHub](images/121B-report-github-en.png)
 
 If you think you found a bug, you can report it in Clipper's public GitHub repository. Clipper prepares the text; you post it yourself.
 
@@ -42,7 +42,7 @@ You can also open an issue directly at [github.com/crossvoice/CrossVoiceClipper/
 ## The new-version notice
 
 
-Once per start, Clipper makes an anonymous check for a newer release on GitHub. When there is one, the title bar shows "A new version is available" next to the version, with **Download**, which opens the release's page in your browser. Clipper never downloads or installs anything by itself: install the new version as described in [Installing](Installing). Besides downloading its models and tools at the first start, this check is the only network contact Clipper makes.
+Once per start, Clipper makes an anonymous check for a newer release on GitHub. When there is one, the title bar shows "A new version is available" next to the version, with **Download**, which opens the release's page in your browser. Clipper never downloads or installs anything by itself: install the new version as described in [Installing](Installing). Clipper's other network contacts are listed in [Does anything leave my PC?](FAQ#does-anything-leave-my-pc).
 
 ## Common problems
 
@@ -60,13 +60,13 @@ Other link messages:
 
 ### Your graphics card is below the minimum
 
-Clipper is designed for an NVIDIA GeForce RTX 3070 or better. With an older RTX card it shows this warning: you can still download the models and try, but it may be slower or run out of GPU memory. If something fails, you'll see it in the diagnostics.
+Clipper is designed for an NVIDIA GeForce RTX 3070 or better. With an older card (GeForce GTX 16 or RTX 20) or one with less than 8 GB of memory it shows this warning: you can still download the models and try, but it may be slower or run out of GPU memory. If something fails, you'll see it in the diagnostics.
 
-If Clipper says it needs a compatible graphics card, it found no NVIDIA card it can use, or the driver is too old. Install or update the NVIDIA driver and restart Clipper. This version supports NVIDIA cards only: AMD comes later, and Intel graphics and macOS are not supported.
+If Clipper says it needs a compatible graphics card, it found no NVIDIA card it can use, or the driver is too old. Install or update the NVIDIA driver (572.61 or later on Windows, 570.124.06 or later on Linux) and restart Clipper. This version supports NVIDIA cards only: AMD comes later, and Intel graphics and macOS are not supported.
 
 ### The language model could not be loaded
 
-Usually the model doesn't fit in the graphics card's memory. Close other applications that use the card, such as a game, and try again, or switch to the recommended model in **Models**. An imported model may also not work with this version of Clipper; use another one, such as the recommended model. See [Settings](Settings) for the Models page.
+Usually the model doesn't fit in the graphics card's memory. Close other applications that use the card, such as a game, and try again, or switch to Qwen 3.5 4B in **Models**, which needs less memory. A recommended model that doesn't fit entirely on the card still loads, with part of it in system memory, and its card says it will be slower. An imported model may also not work with this version of Clipper; use another one, such as the recommended model. See [Settings](Settings) for the Models page.
 
 ### A source couldn't be extracted
 

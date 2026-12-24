@@ -36,6 +36,7 @@ Un `.cvo` lleva siempre **un personaje en una página**, con el estilo Classic d
 
 - Cada categoría activa en el proyecto se convierte en una voiceline, y los clips de ese personaje en ella son sus variantes.
 - Una categoría sin clips de ese personaje queda como una voiceline vacía que puedes llenar en Overlay.
+- Si el proyecto tiene portada, el Profile la lleva, la misma para todos sus personajes. **Así se verá en Overlay** la enseña antes de exportar, y en Overlay puedes cambiarla o quitarla.
 - Los atajos, la apariencia y el resto del Profile se completan en Overlay. Overlay decide cómo se reproducen las variantes.
 
 Pasos:
@@ -78,9 +79,13 @@ El CSV usa `;` y coma decimal con Clipper en español, y `,` y punto decimal en 
 
 Los dudosos y los rechazados nunca salen. Los clips publicados de una categoría que desactivaste en el proyecto también quedan fuera. El recuadro **QUEDA FUERA O VACÍO** te dice cuántos. Si quieres incluir los dudosos, revísalos antes en [La Biblioteca](La-Biblioteca).
 
+## El volumen de los clips
+
+Los clips se exportan como los oyes en la Biblioteca. Con **Igualar el volumen de los clips** activado, que es como viene, todos suenan igual de fuertes, en un `.cvo` y en una carpeta de audio. Si lo cambias en [Ajustes](Ajustes) o en **Ajustes del proyecto**, la siguiente exportación vuelve a escribir los archivos con sus mismos nombres.
+
 ## La carpeta de exportación
 
-Todas las exportaciones van a una carpeta de exportación; dentro, una carpeta por proyecto y, dentro de ella, una por perfil. Por defecto es `%USERPROFILE%\Documents\CrossVoice Clipper\Exportaciones`, que se crea con la primera exportación. Se cambia en [Ajustes](Ajustes) (o con **Cambiar**, en **Destino**); cambiarla no mueve lo ya exportado. No puede estar dentro de la carpeta de la biblioteca.
+Todas las exportaciones van a una carpeta de exportación; dentro, una carpeta por proyecto y, dentro de ella, una por perfil. Por defecto es `CrossVoice Clipper\Exportaciones`, dentro de tu carpeta Documentos (con Clipper en inglés se llama `Exports`), y se crea con la primera exportación. Se cambia en [Ajustes](Ajustes) (o con **Cambiar**, en **Destino**); cambiarla no mueve lo ya exportado. No puede estar dentro de la carpeta de la biblioteca.
 
 ## Volver a exportar
 
@@ -94,6 +99,12 @@ Si vuelves a exportar con el mismo perfil, la carpeta queda igual que la Bibliot
 - el resto sigue igual.
 
 Los archivos que no escribió Clipper no se tocan nunca, y un archivo que cambiaste fuera de Clipper se deja como está. Un `.cvo` exportado de nuevo sustituye al anterior, que va a la Papelera.
+
+**EXPORTACIONES ANTERIORES**, en la pestaña **Exportación** del proyecto, enseña lo que ya has exportado de él. La tabla de perfiles dice cuándo se usó cada uno en **Último uso**.
+
+## En una ventana estrecha o vertical
+
+En una ventana estrecha o más alta que ancha, la pestaña **Exportación** va en una columna, en el orden en que se elige: el perfil, el personaje y el destino, lo que se generará, y los botones para exportar y abrir la carpeta; debajo, la página de Overlay o los cambios en la carpeta, cada cosa con su propia altura. En **Colocación**, al final de la fila de pestañas, **Lo que se generará primero** pone la vista previa arriba.
 
 ## Qué puede fallar
 
